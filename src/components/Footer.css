@@ -1,0 +1,77 @@
+.footer {
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 50px;
+}
+
+.footer-brand p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+.footer-col a {
+  display: block;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 11px 0;
+  transition: color var(--speed) var(--ease);
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 50px;
+  padding-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding: 56px 0 26px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .footer-col a {
+    /* Roomier tap targets on touch screens */
+    margin: 14px 0;
+    font-size: 13px;
+  }
+
+  .footer-bottom {
+    margin-top: 36px;
+  }
+}

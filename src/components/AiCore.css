@@ -1,0 +1,273 @@
+/* The whole composition is driven by three fluid sizes, so the orbits shrink
+   with the viewport instead of being scaled down as a block (which shrinks the
+   label text into illegibility). Below 760px the orbiting nodes and the status
+   card leave the ring and stack underneath it. */
+
+.ai-core {
+  --orbit-inner: clamp(230px, 30vw, 390px);
+  --orbit-outer: clamp(290px, 38vw, 500px);
+  --core-size: clamp(140px, 15vw, 190px);
+
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.core-field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, calc(var(--orbit-outer) + 110px));
+  height: calc(var(--orbit-outer) + 80px);
+}
+
+.core-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--orbit-outer);
+  height: var(--orbit-outer);
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Orbits + core
+   -------------------------------------------------------------------------- */
+
+.core-orbit {
+  position: absolute;
+  width: var(--orbit-inner);
+  height: var(--orbit-inner);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+.core-orbit--outer {
+  width: var(--orbit-outer);
+  height: var(--orbit-outer);
+  border-color: rgba(37, 99, 235, 0.16);
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+.core-orbit::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  top: 20px;
+  left: 50%;
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.core {
+  position: relative;
+  z-index: 4;
+  width: var(--core-size);
+  height: var(--core-size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--blue-light), var(--blue) 35%, var(--navy) 70%);
+  box-shadow: 0 0 50px rgba(37, 99, 235, 0.5), 0 0 120px rgba(37, 99, 235, 0.25);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.core-inner {
+  width: 71%;
+  height: 71%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.core-inner strong {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.core-inner small {
+  margin-top: 7px;
+  color: #bae6fd;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Nodes
+   -------------------------------------------------------------------------- */
+
+.core-nodes {
+  list-style: none;
+}
+
+.node {
+  padding: 10px 15px;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(5, 11, 20, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+  transition: border-color var(--speed) var(--ease), color var(--speed) var(--ease),
+    transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.node:hover {
+  border-color: var(--cyan);
+  color: var(--white);
+  box-shadow: 0 0 25px rgba(37, 99, 235, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Status card
+   -------------------------------------------------------------------------- */
+
+.status-card {
+  width: 210px;
+  padding: 18px;
+  background: rgba(8, 19, 33, 0.85);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: var(--radius-md);
+}
+
+.status-title {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.status-active {
+  margin-top: 10px;
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--soft);
+}
+
+.status-row strong {
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Orbiting layout (wide screens only)
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 761px) {
+  .core-stage {
+    position: absolute;
+  }
+
+  .core-nodes {
+    position: absolute;
+    inset: 0;
+  }
+
+  .node {
+    /* Split translate and scale so the hover zoom cannot cancel the centering
+       offset used by the top and bottom nodes. */
+    --node-x: 0px;
+    --node-scale: 1;
+    position: absolute;
+    z-index: 5;
+    transform: translateX(var(--node-x)) scale(var(--node-scale));
+  }
+
+  .node:hover {
+    --node-scale: 1.05;
+  }
+
+  .node--1 {
+    top: 5%;
+    left: 50%;
+    --node-x: -50%;
+  }
+
+  .node--2 {
+    top: 26%;
+    right: 0;
+  }
+
+  /* The lower pair sits above the status card, which overlays the bottom-right
+     corner — keeping both labels fully readable. */
+  .node--3 {
+    bottom: 40%;
+    right: 10px;
+  }
+
+  .node--4 {
+    bottom: 5%;
+    left: 50%;
+    --node-x: -50%;
+  }
+
+  .node--5 {
+    bottom: 40%;
+    left: 10px;
+  }
+
+  .node--6 {
+    top: 26%;
+    left: 0;
+  }
+
+  .status-card {
+    position: absolute;
+    right: -20px;
+    bottom: 20px;
+    z-index: 8;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  /* Keep the card inside the viewport once the hero goes single-column */
+  .status-card {
+    right: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stacked layout (phones / small tablets)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .core-field {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    width: 100%;
+  }
+
+  .core-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .status-card {
+    width: min(100%, 320px);
+  }
+}

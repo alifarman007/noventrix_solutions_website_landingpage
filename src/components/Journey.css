@@ -1,0 +1,102 @@
+.journey-line {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  position: relative;
+}
+
+/* Connector running through the middle of the step dots */
+.journey-line::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--blue);
+  opacity: 0.4;
+}
+
+.journey-step {
+  position: relative;
+  z-index: 2;
+}
+
+.journey-dot {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--dark);
+  border: 1px solid var(--blue);
+  display: grid;
+  place-items: center;
+  color: var(--blue-light);
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.journey-step h4 {
+  margin-top: 25px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.journey-step p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .journey-line {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .journey-line::before {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .journey-line {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Horizontal steps get too narrow to read — switch to a vertical timeline */
+@media (max-width: 560px) {
+  .journey-line {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .journey-line::before {
+    display: block;
+    top: 12px;
+    bottom: 34px;
+    left: 25px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .journey-step {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .journey-step h4 {
+    margin-top: 0;
+    font-size: 15px;
+  }
+
+  .journey-step p {
+    font-size: 12.5px;
+  }
+}

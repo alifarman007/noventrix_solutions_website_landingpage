@@ -1,0 +1,115 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + 72px) 0 90px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  right: -200px;
+  top: 80px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 82px);
+  line-height: 1;
+  letter-spacing: clamp(-4px, -0.35vw, -1.5px);
+  max-width: 700px;
+}
+
+.hero h1 span {
+  color: var(--blue-light);
+}
+
+.hero p {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.7;
+  max-width: 590px;
+}
+
+.hero-actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + 56px) 0 80px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .hero::before {
+    width: 560px;
+    height: 560px;
+    right: -180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: calc(var(--nav-height) + 40px) 0 64px;
+  }
+
+  .hero-grid {
+    gap: 44px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    margin-top: 20px;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+  }
+
+  /* Full-width buttons read better than two cramped pills */
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,36 @@
+.map {
+  background: var(--dark);
+}
+
+.map-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.map-flow .flow-card {
+  min-height: 180px;
+}
+
+@media (max-width: 1080px) {
+  .map-flow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .map-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .map-flow .flow-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-flow {
+    grid-template-columns: 1fr;
+  }
+}

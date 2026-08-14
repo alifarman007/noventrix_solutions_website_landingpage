@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Noventrix Solutions — AI-Native Enterprise Systems</title>
+
+<style>
+:root {
+  --navy: #0A2342;
+  --blue: #2563EB;
+  --cyan: #38BDF8;
+  --dark: #050B14;
+  --dark2: #081321;
+  --white: #FFFFFF;
+  --muted: #94A3B8;
+  --line: rgba(148,163,184,.16);
+  --glass: rgba(255,255,255,.055);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 18px 0;
+  transition: .3s;
+}
+
+.navbar.scrolled {
+  background: rgba(5,11,20,.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  width: min(1280px, calc(100% - 48px));
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: #CBD5E1;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-cta,
+.primary-btn {
+  background: var(--blue);
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-cta:hover,
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(37,99,235,.35);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  padding: 150px 0 90px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  right: -200px;
+  top: 80px;
+  background: radial-gradient(circle, rgba(37,99,235,.22), transparent 65%);
+  filter: blur(20px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: .98;
+  letter-spacing: -4px;
+  max-width: 700px;
+}
+
+.hero h1 span {
+  color: #60A5FA;
+}
+
+.hero p {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 590px;
+}
+
+.hero-actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  padding: 13px 20px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.secondary-btn:hover {
+  background: rgba(255,255,255,.06);
+}
+
+/* AI CORE */
+
+.ai-core {
+  position: relative;
+  height: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.core-orbit {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(56,189,248,.25);
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+.core-orbit.two {
+  width: 500px;
+  height: 500px;
+  border-color: rgba(37,99,235,.16);
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+.core-orbit::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  top: 20px;
+  left: 50%;
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.core {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #60A5FA, #2563EB 35%, #0A2342 70%);
+  box-shadow:
+    0 0 50px rgba(37,99,235,.5),
+    0 0 120px rgba(37,99,235,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 4;
+}
+
+.core-inner {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.core-inner strong {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.core-inner small {
+  margin-top: 7px;
+  color: #BAE6FD;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.node {
+  position: absolute;
+  padding: 10px 15px;
+  border: 1px solid rgba(96,165,250,.28);
+  background: rgba(5,11,20,.7);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  font-size: 11px;
+  color: #CBD5E1;
+  z-index: 5;
+  transition: .3s;
+}
+
+.node:hover {
+  border-color: var(--cyan);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(37,99,235,.2);
+}
+
+.node:nth-child(3) { top: 30px; left: 50%; transform: translateX(-50%); }
+.node:nth-child(4) { top: 150px; right: 0; }
+.node:nth-child(5) { bottom: 150px; right: 10px; }
+.node:nth-child(6) { bottom: 30px; left: 50%; transform: translateX(-50%); }
+.node:nth-child(7) { bottom: 150px; left: 10px; }
+.node:nth-child(8) { top: 150px; left: 0; }
+
+.status-card {
+  position: absolute;
+  right: -20px;
+  bottom: 20px;
+  width: 210px;
+  padding: 18px;
+  background: rgba(8,19,33,.85);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  z-index: 8;
+}
+
+.status-title {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.status-active {
+  margin-top: 10px;
+  color: #4ADE80;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: #CBD5E1;
+}
+
+.status-row strong {
+  color: white;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 120px 0;
+  position: relative;
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 65px;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.section-header p {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* AI ARCHITECTURE */
+
+.architecture {
+  background: #07111F;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.arch-core {
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  position: relative;
+  background:
+    linear-gradient(rgba(37,99,235,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.arch-center {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 70px rgba(37,99,235,.4);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.arch-item {
+  position: absolute;
+  padding: 13px 17px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.arch-item:hover {
+  background: rgba(37,99,235,.12);
+  border-color: var(--blue);
+}
+
+.arch-item.a { top: 50px; left: 50%; transform: translateX(-50%); }
+.arch-item.b { right: 45px; top: 50%; transform: translateY(-50%); }
+.arch-item.c { bottom: 50px; left: 50%; transform: translateX(-50%); }
+.arch-item.d { left: 45px; top: 50%; transform: translateY(-50%); }
+
+/* INTELLIGENCE MAP */
+
+.map {
+  background: var(--dark);
+}
+
+.map-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.flow-card {
+  padding: 28px 20px;
+  min-height: 180px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+  transition: .3s;
+}
+
+.flow-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-7px);
+}
+
+.flow-number {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.flow-card h3 {
+  margin-top: 35px;
+  font-size: 18px;
+}
+
+.flow-card p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* AI WORKFORCE */
+
+.workforce {
+  background: #07111F;
+}
+
+.workforce-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.agent-card {
+  padding: 25px;
+  min-height: 270px;
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: .35s;
+}
+
+.agent-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(37,99,235,.6);
+}
+
+.agent-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: rgba(37,99,235,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60A5FA;
+  font-weight: 800;
+}
+
+.agent-card h3 {
+  margin-top: 25px;
+  font-size: 18px;
+}
+
+.agent-card p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.tag {
+  padding: 5px 8px;
+  font-size: 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: #CBD5E1;
+}
+
+/* SOLUTIONS */
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.solution-card {
+  min-height: 260px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+  transition: .35s;
+}
+
+.solution-card:hover {
+  background: rgba(37,99,235,.08);
+  border-color: var(--blue);
+}
+
+.solution-card h3 {
+  margin-top: 50px;
+  font-size: 20px;
+}
+
+.solution-card p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* INDUSTRIES */
+
+.industries {
+  background: #07111F;
+}
+
+.industry-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.industry-tab {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: #CBD5E1;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.industry-tab.active,
+.industry-tab:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.industry-display {
+  min-height: 330px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  background:
+    radial-gradient(circle at center, rgba(37,99,235,.12), transparent 50%);
+}
+
+.industry-display div {
+  padding: 25px;
+}
+
+.industry-display span {
+  font-size: 10px;
+  color: var(--blue);
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.industry-display h3 {
+  margin-top: 15px;
+  font-size: 24px;
+}
+
+.industry-arrow {
+  text-align: center;
+  font-size: 30px;
+  color: var(--blue);
+}
+
+/* JOURNEY */
+
+.journey-line {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  position: relative;
+}
+
+.journey-line::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--blue);
+  opacity: .4;
+}
+
+.journey-step {
+  position: relative;
+  z-index: 2;
+}
+
+.journey-dot {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--dark);
+  border: 1px solid var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60A5FA;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.journey-step h4 {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.journey-step p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* TECHNOLOGY */
+
+.tech {
+  background: #07111F;
+}
+
+.tech-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.tech-layer {
+  padding: 25px 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.025);
+}
+
+.tech-layer h3 {
+  font-size: 15px;
+}
+
+.tech-items {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tech-item {
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: rgba(37,99,235,.1);
+  color: #BFDBFE;
+  font-size: 10px;
+}
+
+/* CTA */
+
+.final-cta {
+  text-align: center;
+  padding: 150px 20px;
+  background:
+    radial-gradient(circle at center, rgba(37,99,235,.2), transparent 55%);
+}
+
+.final-cta h2 {
+  font-size: clamp(42px, 6vw, 75px);
+  letter-spacing: -3px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.final-cta p {
+  max-width: 600px;
+  margin: 25px auto 35px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 50px;
+}
+
+.footer-brand p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 11px 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 50px;
+  padding-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ANIMATION */
+
+@keyframes rotate {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-grid,
+  .arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 130px;
+  }
+
+  .ai-core {
+    height: 500px;
+  }
+
+  .workforce-grid,
+  .solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .map-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journey-line {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .journey-line::before {
+    display: none;
+  }
+
+  .industry-display {
+    grid-template-columns: 1fr;
+  }
+
+  .industry-arrow {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 600px) {
+
+  .container {
+    width: min(100% - 30px, 1180px);
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .ai-core {
+    transform: scale(.75);
+    margin: -50px 0;
+  }
+
+  .workforce-grid,
+  .solutions-grid,
+  .map-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-line {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tech-layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .tech-items {
+    justify-content: flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .industry-display {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+
+    <a href="#" class="logo">
+      NOVENTRIX<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#ai">AI Solutions</a>
+      <a href="#solutions">Enterprise Systems</a>
+      <a href="#industries">Industries</a>
+      <a href="#workforce">AI Workforce</a>
+      <a href="#technology">Technology</a>
+      <a href="#">Insights</a>
+      <a href="#">Company</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">
+      Talk to an Enterprise Architect
+    </a>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container hero-grid">
+
+    <div>
+
+      <div class="eyebrow">
+        AI-NATIVE ENTERPRISE ARCHITECTURE
+      </div>
+
+      <h1>
+        Architecting the Future of
+        <span>AI-Native</span>
+        Enterprise Systems.
+      </h1>
+
+      <p>
+        We engineer intelligent enterprise ecosystems where AI,
+        automation, data, cloud, cybersecurity, and human expertise
+        work as one.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="primary-btn">
+          Build Your AI-Native Enterprise
+        </a>
+
+        <a href="#ai" class="secondary-btn">
+          Explore Our Intelligence
+        </a>
+      </div>
+
+    </div>
+
+
+    <div class="ai-core">
+
+      <div class="core-orbit"></div>
+      <div class="core-orbit two"></div>
+
+      <div class="core">
+        <div class="core-inner">
+          <strong>AI CORE</strong>
+          <small>ACTIVE</small>
+        </div>
+      </div>
+
+      <div class="node">AI Agents</div>
+      <div class="node">ERP</div>
+      <div class="node">CRM</div>
+      <div class="node">Data</div>
+      <div class="node">Cloud</div>
+      <div class="node">Cybersecurity</div>
+
+      <div class="status-card">
+
+        <div class="status-title">
+          NOVENTRIX INTELLIGENCE CORE
+        </div>
+
+        <div class="status-active">
+          ● SYSTEM ACTIVE
+        </div>
+
+        <div class="status-row">
+          <span>Connected Systems</span>
+          <strong>12</strong>
+        </div>
+
+        <div class="status-row">
+          <span>AI Agents</span>
+          <strong>1,000+</strong>
+        </div>
+
+        <div class="status-row">
+          <span>Intelligence</span>
+          <strong>ONLINE</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- AI CORE -->
+
+<section class="architecture" id="ai">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        THE AI CORE
+      </div>
+
+      <h2>
+        One Intelligence Layer.
+        An Entire Enterprise Ecosystem.
+      </h2>
+
+      <p>
+        Connect business processes, enterprise software, AI,
+        data, automation, cloud, cybersecurity, and IoT into
+        one intelligent architecture.
+      </p>
+
+    </div>
+
+
+    <div class="arch-grid">
+
+      <div class="arch-core">
+
+        <div class="arch-center">
+          NOVENTRIX<br>AI CORE
+        </div>
+
+        <div class="arch-item a">
+          Intelligence
+        </div>
+
+        <div class="arch-item b">
+          Enterprise Systems
+        </div>
+
+        <div class="arch-item c">
+          Digital Infrastructure
+        </div>
+
+        <div class="arch-item d">
+          Trust & Security
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <div class="flow-card">
+          <div class="flow-number">01 — INTELLIGENCE</div>
+          <h3>AI That Understands</h3>
+          <p>
+            AI agents, computer vision, OCR, predictive
+            intelligence, and decision systems.
+          </p>
+        </div>
+
+        <br>
+
+        <div class="flow-card">
+          <div class="flow-number">02 — INTEGRATION</div>
+          <h3>Systems That Connect</h3>
+          <p>
+            ERP, CRM, data, cloud, IoT, and enterprise
+            applications working together.
+          </p>
+        </div>
+
+        <br>
+
+        <div class="flow-card">
+          <div class="flow-number">03 — OUTCOME</div>
+          <h3>Businesses That Evolve</h3>
+          <p>
+            Better decisions, automated operations,
+            stronger customer experience, and scalable growth.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INTELLIGENCE MAP -->
+
+<section class="map">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        ENTERPRISE INTELLIGENCE MAP
+      </div>
+
+      <h2>
+        Your Enterprise.
+        Reimagined as an Intelligent System.
+      </h2>
+
+    </div>
+
+
+    <div class="map-flow">
+
+      <div class="flow-card">
+        <div class="flow-number">01</div>
+        <h3>Customer</h3>
+        <p>Every interaction becomes an intelligent signal.</p>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">02</div>
+        <h3>AI Support</h3>
+        <p>Automated engagement and intelligent response.</p>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">03</div>
+        <h3>CRM</h3>
+        <p>Connected customer and business intelligence.</p>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">04</div>
+        <h3>ERP</h3>
+        <p>Unified operational and financial intelligence.</p>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">05</div>
+        <h3>AI Decisions</h3>
+        <p>From enterprise data to intelligent action.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- AI WORKFORCE -->
+
+<section class="workforce" id="workforce">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        AI WORKFORCE
+      </div>
+
+      <h2>
+        The Enterprise Workforce Is Evolving.
+      </h2>
+
+      <p>
+        AI is becoming an intelligent workforce layer —
+        augmenting teams, automating processes, and accelerating execution.
+      </p>
+
+    </div>
+
+
+    <div class="workforce-grid">
+
+      <div class="agent-card">
+        <div class="agent-icon">BA</div>
+        <h3>AI Business Analyst</h3>
+        <p>
+          Analyze requirements and convert business complexity
+          into actionable intelligence.
+        </p>
+        <div class="tags">
+          <span class="tag">Analysis</span>
+          <span class="tag">Strategy</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">DEV</div>
+        <h3>AI Developer</h3>
+        <p>
+          Accelerate software engineering and enterprise
+          application development.
+        </p>
+        <div class="tags">
+          <span class="tag">Engineering</span>
+          <span class="tag">Code</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">QA</div>
+        <h3>AI QA Engineer</h3>
+        <p>
+          Automate quality assurance, testing, and validation
+          across enterprise systems.
+        </p>
+        <div class="tags">
+          <span class="tag">Testing</span>
+          <span class="tag">Quality</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">AI</div>
+        <h3>AI Support Agent</h3>
+        <p>
+          Deliver intelligent customer engagement and
+          automated support experiences.
+        </p>
+        <div class="tags">
+          <span class="tag">Support</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SOLUTIONS -->
+
+<section id="solutions">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        SOLUTIONS
+      </div>
+
+      <h2>
+        Technology Engineered Around Your Business.
+      </h2>
+
+    </div>
+
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <div class="agent-icon">ERP</div>
+        <h3>NexusIQ ERP</h3>
+        <p>
+          AI-native enterprise resource planning
+          for intelligent business operations.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">HMS</div>
+        <h3>MediClinic HMS</h3>
+        <p>
+          AI and IoT-enabled healthcare management
+          ecosystem.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">AI</div>
+        <h3>AI Customer Support</h3>
+        <p>
+          Intelligent automated customer engagement
+          and support.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">CV</div>
+        <h3>Vision AI</h3>
+        <p>
+          Computer vision solutions for intelligent
+          monitoring and automation.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">OCR</div>
+        <h3>OCR AI</h3>
+        <p>
+          Intelligent document understanding and
+          data extraction.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">AUTO</div>
+        <h3>AI Automation</h3>
+        <p>
+          Intelligent workflow automation and
+          process optimization.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">SEC</div>
+        <h3>Cybersecurity</h3>
+        <p>
+          Enterprise security and vulnerability
+          assessment.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <div class="agent-icon">AI</div>
+        <h3>AI Workforce</h3>
+        <p>
+          Specialized digital intelligence for
+          enterprise productivity.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INDUSTRIES -->
+
+<section class="industries" id="industries">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        INDUSTRIES
+      </div>
+
+      <h2>
+        Intelligence Built for the Real World.
+      </h2>
+
+    </div>
+
+
+    <div class="industry-tabs">
+
+      <button class="industry-tab active" data-industry="Retail">
+        Retail
+      </button>
+
+      <button class="industry-tab" data-industry="Manufacturing">
+        Manufacturing
+      </button>
+
+      <button class="industry-tab" data-industry="Healthcare">
+        Healthcare
+      </button>
+
+      <button class="industry-tab" data-industry="Government">
+        Government
+      </button>
+
+      <button class="industry-tab" data-industry="Finance">
+        Financial Services
+      </button>
+
+    </div>
+
+
+    <div class="industry-display">
+
+      <div>
+        <span>CHALLENGE</span>
+        <h3 id="challenge">
+          Fragmented Customer Experience
+        </h3>
+      </div>
+
+      <div class="industry-arrow">
+        →
+      </div>
+
+      <div>
+        <span>NOVENTRIX INTELLIGENCE</span>
+        <h3 id="solution">
+          AI Support + CRM + Analytics
+        </h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TRANSFORMATION JOURNEY -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        TRANSFORMATION JOURNEY
+      </div>
+
+      <h2>
+        From Business Complexity to Intelligent Operations.
+      </h2>
+
+    </div>
+
+
+    <div class="journey-line">
+
+      <div class="journey-step">
+        <div class="journey-dot">01</div>
+        <h4>DISCOVER</h4>
+        <p>AI Assessment</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">02</div>
+        <h4>ARCHITECT</h4>
+        <p>AI Strategy</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">03</div>
+        <h4>BUILD</h4>
+        <p>Enterprise Systems</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">04</div>
+        <h4>INTEGRATE</h4>
+        <p>ERP + CRM + Data</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">05</div>
+        <h4>AUTOMATE</h4>
+        <p>AI Agents</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">06</div>
+        <h4>SECURE</h4>
+        <p>Cybersecurity</p>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-dot">07</div>
+        <h4>SCALE</h4>
+        <p>Continuous Innovation</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+
+<section class="tech" id="technology">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        TECHNOLOGY
+      </div>
+
+      <h2>
+        Engineered for Scale. Built for Intelligence.
+      </h2>
+
+    </div>
+
+
+    <div class="tech-stack">
+
+      <div class="tech-layer">
+        <h3>AI & Intelligence</h3>
+
+        <div class="tech-items">
+          <span class="tech-item">AI Agents</span>
+          <span class="tech-item">Computer Vision</span>
+          <span class="tech-item">OCR</span>
+          <span class="tech-item">ML</span>
+        </div>
+      </div>
+
+      <div class="tech-layer">
+        <h3>Application Engineering</h3>
+
+        <div class="tech-items">
+          <span class="tech-item">React</span>
+          <span class="tech-item">Python</span>
+          <span class="tech-item">APIs</span>
+          <span class="tech-item">Microservices</span>
+        </div>
+      </div>
+
+      <div class="tech-layer">
+        <h3>Data & Infrastructure</h3>
+
+        <div class="tech-items">
+          <span class="tech-item">PostgreSQL</span>
+          <span class="tech-item">Cloud</span>
+          <span class="tech-item">DevOps</span>
+          <span class="tech-item">Analytics</span>
+        </div>
+      </div>
+
+      <div class="tech-layer">
+        <h3>Security & Governance</h3>
+
+        <div class="tech-items">
+          <span class="tech-item">Cybersecurity</span>
+          <span class="tech-item">VAPT</span>
+          <span class="tech-item">Identity</span>
+          <span class="tech-item">Governance</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta" id="contact">
+
+  <h2>
+    Ready to Build Your AI-Native Enterprise?
+  </h2>
+
+  <p>
+    Let's architect the intelligence, systems, and technology
+    that will move your organization into the next era of
+    enterprise operations.
+  </p>
+
+  <a href="#" class="primary-btn">
+    Book an AI Discovery Session
+  </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="logo">
+          NOVENTRIX<span>.</span>
+        </div>
+
+        <p>
+          Architecting the Future of AI-Native Enterprise Systems.
+        </p>
+
+      </div>
+
+
+      <div class="footer-col">
+
+        <h4>AI SOLUTIONS</h4>
+
+        <a href="#">AI Workforce</a>
+        <a href="#">AI Customer Support</a>
+        <a href="#">Vision AI</a>
+        <a href="#">OCR AI</a>
+
+      </div>
+
+
+      <div class="footer-col">
+
+        <h4>ENTERPRISE SYSTEMS</h4>
+
+        <a href="#">NexusIQ ERP</a>
+        <a href="#">MediClinic HMS</a>
+        <a href="#">CRM</a>
+        <a href="#">Custom Systems</a>
+
+      </div>
+
+
+      <div class="footer-col">
+
+        <h4>COMPANY</h4>
+
+        <a href="#">About</a>
+        <a href="#">Insights</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+      © 2026 Noventrix Solutions. All Rights Reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+/* NAVIGATION SCROLL */
+
+window.addEventListener("scroll", function() {
+
+  const navbar = document.getElementById("navbar");
+
+  if (window.scrollY > 30) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+
+});
+
+
+/* INDUSTRY INTERACTION */
+
+const industryData = {
+
+  Retail: {
+    challenge: "Fragmented Customer Experience",
+    solution: "AI Support + CRM + Analytics"
+  },
+
+  Manufacturing: {
+    challenge: "Manual and Disconnected Operations",
+    solution: "AI + ERP + IoT"
+  },
+
+  Healthcare: {
+    challenge: "Disconnected Healthcare Operations",
+    solution: "AI + HMS + IoT"
+  },
+
+  Government: {
+    challenge: "Complex Administrative Processes",
+    solution: "AI Automation + Data Intelligence"
+  },
+
+  Finance: {
+    challenge: "Data Complexity and Risk",
+    solution: "AI Analytics + Cybersecurity"
+  }
+
+};
+
+
+document.querySelectorAll(".industry-tab").forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    document
+      .querySelectorAll(".industry-tab")
+      .forEach(t => t.classList.remove("active"));
+
+    tab.classList.add("active");
+
+    const industry = tab.dataset.industry;
+
+    document.getElementById("challenge").textContent =
+      industryData[industry].challenge;
+
+    document.getElementById("solution").textContent =
+      industryData[industry].solution;
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>

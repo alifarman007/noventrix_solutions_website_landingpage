@@ -1,0 +1,133 @@
+.arch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.arch-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.arch-center {
+  width: clamp(130px, 14vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  box-shadow: 0 0 70px rgba(37, 99, 235, 0.4);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.arch-items {
+  list-style: none;
+}
+
+.arch-item {
+  padding: 13px 17px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+  text-align: center;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+
+.arch-item:hover {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: var(--blue);
+}
+
+.arch-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 761px) {
+  /* Items orbit the core node */
+  .arch-items {
+    position: absolute;
+    inset: 0;
+  }
+
+  .arch-item {
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .arch-item--a {
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .arch-item--b {
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .arch-item--c {
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .arch-item--d {
+    left: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .arch-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .arch-core {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Absolute placement collides at this width — lay the items out in a grid
+     underneath the core instead. */
+  .arch-core {
+    min-height: 0;
+    padding: 42px 22px;
+    gap: 34px;
+    background-size: 34px 34px;
+  }
+
+  .arch-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .arch-items {
+    grid-template-columns: 1fr;
+  }
+}

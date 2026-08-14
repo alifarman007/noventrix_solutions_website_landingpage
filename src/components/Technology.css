@@ -1,0 +1,47 @@
+.tech-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.tech-layer {
+  padding: 25px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tech-layer h3 {
+  font-size: 15px;
+}
+
+.tech-items {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tech-item {
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #bfdbfe;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .tech-layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .tech-items {
+    justify-content: flex-start;
+  }
+}

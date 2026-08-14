@@ -1,0 +1,182 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  padding: 18px 0;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.navbar--solid {
+  background: rgba(5, 11, 20, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--line);
+}
+
+.nav-inner {
+  width: min(1280px, calc(100% - var(--gutter)));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.nav-links a {
+  transition: color var(--speed) var(--ease);
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+
+.nav-cta {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Hamburger
+   -------------------------------------------------------------------------- */
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  /* Never let a long logo squeeze the only way to open the menu */
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-toggle span {
+  width: 18px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease);
+}
+
+.nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile drawer
+   -------------------------------------------------------------------------- */
+
+.mobile-menu {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: min(1280px, calc(100% - var(--gutter)));
+  margin: 18px auto 6px;
+  padding: 12px;
+  background: rgba(8, 19, 33, 0.97);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  max-height: calc(100dvh - var(--nav-height) - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu__links a {
+  padding: 14px 12px;
+  font-size: 15px;
+  color: var(--soft);
+  border-radius: var(--radius-sm);
+  transition: background var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+
+.mobile-menu__links a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+}
+
+.mobile-menu__cta {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba(5, 11, 20, 0.6);
+  border: none;
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  /* `hidden` must win over the display rule above */
+  .mobile-menu[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 0;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+}
