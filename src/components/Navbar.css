@@ -31,8 +31,16 @@
   min-width: 0;
 }
 
-.logo span {
-  color: var(--blue);
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo__img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
 }
 
 .nav-links {
@@ -176,7 +184,7 @@
     padding: 14px 0;
   }
 
-  .logo {
-    font-size: 19px;
+  .logo__img {
+    height: 32px;
   }
 }

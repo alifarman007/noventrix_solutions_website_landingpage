@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navLinks } from '../data/content.js'
+import logoUrl from '../assets/noventrix-logo.png'
 import './Navbar.css'
 
 const MOBILE_BREAKPOINT = 1080
@@ -58,8 +59,8 @@ export default function Navbar() {
   return (
     <header className={`navbar${scrolled || menuOpen ? ' navbar--solid' : ''}`}>
       <div className="nav-inner">
-        <a href="#top" className="logo" onClick={closeMenu}>
-          NOVENTRIX<span>.</span>
+        <a href="#top" className="logo" onClick={closeMenu} aria-label="Noventrix Solutions — home">
+          <img src={logoUrl} alt="Noventrix Solutions" className="logo__img" width="891" height="160" />
         </a>
 
         <nav className="nav-links" aria-label="Primary">

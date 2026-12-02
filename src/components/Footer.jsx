@@ -1,4 +1,5 @@
 import { footerColumns } from '../data/content.js'
+import logoUrl from '../assets/noventrix-logo.png'
 import './Footer.css'
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="logo">
-              NOVENTRIX<span>.</span>
+              <img src={logoUrl} alt="Noventrix Solutions" className="logo__img" width="891" height="160" />
             </div>
 
             <p>Architecting the Future of AI-Native Enterprise Systems.</p>
