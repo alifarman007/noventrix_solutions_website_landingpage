@@ -2,8 +2,41 @@ import { useEffect, useRef, useState } from 'react'
 import './BookingModal.css'
 
 const BOOKING_EMAIL = 'noventrix.solutions.bd@gmail.com'
-// FormSubmit forwards the JSON body to the address in the URL — no backend needed.
-const ENDPOINT = `https://formsubmit.co/ajax/${BOOKING_EMAIL}`
+
+// Web3Forms access key (get one free at https://web3forms.com by entering
+// BOOKING_EMAIL — the key is emailed there). It is designed to be public, so
+// it is safe to keep in front-end code. When set, Web3Forms is used;
+// otherwise the form falls back to FormSubmit.
+const WEB3FORMS_KEY = 'b2f51c47-38b7-4907-a6ed-d45b1db7af2c'
+
+/** Sends the booking fields as an email. Throws if delivery fails. */
+async function sendBooking({ subject, fields, honeypot }) {
+  const useWeb3Forms = Boolean(WEB3FORMS_KEY)
+
+  const body = useWeb3Forms
+    ? {
+        access_key: WEB3FORMS_KEY,
+        subject,
+        from_name: 'Noventrix Website',
+        replyto: fields.email,
+        botcheck: honeypot,
+        ...fields,
+      }
+    : { _subject: subject, _template: 'table', _captcha: 'false', _honey: honeypot, ...fields }
+
+  const res = await fetch(
+    useWeb3Forms ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${BOOKING_EMAIL}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    }
+  )
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || data.success === 'false' || data.success === false) {
+    throw new Error(data.message || `HTTP ${res.status}`)
+  }
+}
 
 const todayISO = () => {
   const d = new Date()
@@ -52,27 +85,22 @@ export default function BookingModal({ open, onClose }) {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown'
 
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `AI Discovery Session request — ${form.name} (${form.date} ${form.time})`,
-          _template: 'table',
-          _captcha: 'false',
+      await sendBooking({
+        subject: `AI Discovery Session request — ${form.name} (${form.date} ${form.time})`,
+        honeypot: e.target.elements._honey.value,
+        fields: {
           Name: form.name,
-          email: form.email, // FormSubmit uses this as the Reply-To address
+          email: form.email, // used as the Reply-To address
           Company: form.company || '—',
           'Preferred date': form.date,
           'Preferred time': form.time,
           'Visitor time zone': timeZone,
           Notes: form.message || '—',
-          _honey: e.target.elements._honey.value,
-        }),
+        },
       })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.success === 'false' || data.success === false) throw new Error()
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      console.error('Booking request failed:', err)
       setStatus('error')
     }
   }
