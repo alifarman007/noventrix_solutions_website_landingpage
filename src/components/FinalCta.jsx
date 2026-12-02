@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import Reveal from './Reveal.jsx'
+import BookingModal from './BookingModal.jsx'
 import './FinalCta.css'
 
 export default function FinalCta() {
+  const [bookingOpen, setBookingOpen] = useState(false)
+
   return (
     <section className="final-cta" id="contact">
       <Reveal className="container">
@@ -12,10 +16,17 @@ export default function FinalCta() {
           into the next era of enterprise operations.
         </p>
 
-        <a href="#contact" className="btn btn--primary">
+        <button
+          type="button"
+          className="btn btn--primary"
+          aria-haspopup="dialog"
+          onClick={() => setBookingOpen(true)}
+        >
           Book an AI Discovery Session
-        </a>
+        </button>
       </Reveal>
+
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </section>
   )
 }
